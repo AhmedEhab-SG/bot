@@ -1,0 +1,9 @@
+/target
+/.env
+!/.env.example
+
+# Downloaded by `Binaries::ensure()` on first run.
+/bin
+
+# Per-persona SQLite files.
+/db
