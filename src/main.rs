@@ -2,8 +2,6 @@ use disaity::{Env, PrayerSubscription, StatusHandler, prelude::*};
 
 #[tokio::main]
 async fn main() -> Result<(), Error> {
-    tracing_subscriber::fmt::init();
-
     Binaries::ensure().await?;
 
     let data = DataBuilder::new()
@@ -16,6 +14,7 @@ async fn main() -> Result<(), Error> {
         .await?;
 
     let client = Client::new()
+        .with_tracing()
         .with_feature(Commands::music())
         .with_feature(Commands::other())
         .with_feature(Commands::chat())
@@ -35,6 +34,7 @@ async fn main() -> Result<(), Error> {
         .await?;
 
     let client_alt = Client::new()
+        .with_tracing()
         .with_feature(Commands::music())
         .with_feature(Commands::other())
         .with_feature(Commands::chat())
