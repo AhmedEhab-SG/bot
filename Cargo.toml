@@ -12,7 +12,7 @@ path = "src/main.rs"
 [dependencies]
 # Local checkout while the framework lives next door. Drop the `path` key once
 # `disaity` is on crates.io and the version alone is enough.
-disaity = { version = "0.4.1", path = "../disaity/crates/disaity" }
+disaity = { version = "0.4.2", path = "../disaity/crates/disaity" }
 tokio = { version = "1.53.1", features = ["macros", "rt-multi-thread"] }
 tracing-subscriber = "0.3.23"
 
