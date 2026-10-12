@@ -7,3 +7,5 @@
 
 # Per-persona SQLite files.
 /db
+
+/Cargo.lock
