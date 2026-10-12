@@ -898,6 +898,7 @@ name = "disaity-subscriptions"
 version = "0.4.2"
 dependencies = [
  "chrono",
+ "disaity-config",
  "disaity-core",
  "poise",
  "reqwest",

@@ -7,9 +7,14 @@ publish = false
 [dependencies]
 disaity = { version = "0.4.2", path = "../disaity/crates/disaity" }
 tokio = { version = "1.53.1", features = ["macros", "rt-multi-thread"] }
-# used by src/prayer (versions must match disaity's so the types line up)
 poise = "0.6.2"
-sqlx = { version = "0.9.0", default-features = false, features = ["runtime-tokio", "sqlite"] }
-reqwest = { version = "0.12.28", default-features = false, features = ["json", "rustls-tls"] }
+sqlx = { version = "0.9.0", default-features = false, features = [
+  "runtime-tokio",
+  "sqlite",
+] }
+reqwest = { version = "0.12.28", default-features = false, features = [
+  "json",
+  "rustls-tls",
+] }
 serde = { version = "1.0.229", features = ["derive"] }
 chrono = "0.4.45"

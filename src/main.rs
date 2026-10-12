@@ -2,7 +2,7 @@ mod prayer;
 
 use prayer::PrayerSubscription;
 
-use disaity::{Env, StatusHandler, prelude::*};
+use disaity::{Env, FreeGamesSubscription, StatusHandler, prelude::*};
 
 #[tokio::main]
 async fn main() -> Result<(), Error> {
@@ -24,6 +24,7 @@ async fn main() -> Result<(), Error> {
         .with_feature(Commands::chat())
         .with_handler(StatusHandler)
         .with_subscription(PrayerSubscription)
+        .with_subscription(FreeGamesSubscription)
         .with_data(data);
 
     let data_alt = DataBuilder::new()
