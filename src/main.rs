@@ -1,4 +1,8 @@
-use disaity::{Env, PrayerSubscription, StatusHandler, prelude::*};
+mod prayer;
+
+use prayer::PrayerSubscription;
+
+use disaity::{Env, StatusHandler, prelude::*};
 
 #[tokio::main]
 async fn main() -> Result<(), Error> {
