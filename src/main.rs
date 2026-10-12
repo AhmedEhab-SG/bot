@@ -2,7 +2,7 @@ mod prayer;
 
 use prayer::PrayerSubscription;
 
-use disaity::{Env, FreeGamesSubscription, StatusHandler, prelude::*};
+use disaity::{Env, FreeGamesSubscription, StatusHandler, prelude::*, tokio};
 
 #[tokio::main]
 async fn main() -> Result<(), Error> {

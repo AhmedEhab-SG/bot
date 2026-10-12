@@ -200,9 +200,6 @@ dependencies = [
  "chrono",
  "disaity",
  "poise",
- "reqwest",
- "serde",
- "sqlx",
  "tokio",
 ]
 

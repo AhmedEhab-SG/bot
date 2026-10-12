@@ -5,9 +5,7 @@ mod store;
 
 use std::sync::Arc;
 
-use poise::Command;
-
-use disaity::{Data, Error, Handler, SubscriptionModule};
+use disaity::{Data, Error, Handler, SubscriptionModule, poise::Command};
 
 pub struct PrayerSubscription;
 

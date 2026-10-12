@@ -1,10 +1,11 @@
 use std::{collections::HashMap, time::Duration};
 
 use chrono::{Local, Timelike};
-use reqwest::Client;
-use serde::Deserialize;
+
 use disaity::{
     Error, Handler, HandlerCx,
+    reqwest::Client,
+    serde::Deserialize,
     serenity::{
         all::{Context as SerenityContext, CreateMessage},
         async_trait,
@@ -31,11 +32,13 @@ impl Handler for PrayerHandler {
 }
 
 #[derive(Deserialize)]
+#[serde(crate = "disaity::serde")]
 struct AladhanResponse {
     data: PrayerData,
 }
 
 #[derive(Deserialize)]
+#[serde(crate = "disaity::serde")]
 struct PrayerData {
     timings: HashMap<String, String>,
 }

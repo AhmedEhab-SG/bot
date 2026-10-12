@@ -1,12 +1,12 @@
-use serde::{Deserialize, Serialize};
-use sqlx::{Row, SqlitePool, sqlite::SqliteRow};
-
 use disaity::{
     Error,
+    serde::{Deserialize, Serialize},
     serenity::model::id::{ChannelId, GuildId, RoleId},
+    sqlx::{self, Row, SqlitePool, sqlite::SqliteRow},
 };
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
+#[serde(crate = "disaity::serde")]
 pub struct PrayerStoreInfo {
     pub channel_id: ChannelId,
     pub role_id: Option<RoleId>,

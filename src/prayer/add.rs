@@ -1,7 +1,7 @@
-use poise::command;
-
 use disaity::{
-    Context, ContextExt, Error, say,
+    Context, ContextExt, Error,
+    poise::command,
+    say,
     serenity::{
         all::ChannelType,
         model::id::{ChannelId, RoleId},
