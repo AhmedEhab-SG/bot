@@ -3,6 +3,7 @@ use disaity::{Context, ContextExt, Error, poise::command, say};
 use super::store::PrayerStore;
 
 #[command(
+    crate = "disaity::poise",
     slash_command,
     prefix_command,
     broadcast_typing,

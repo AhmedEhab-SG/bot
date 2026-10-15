@@ -11,6 +11,7 @@ use disaity::{
         async_trait,
         builder::CreateAllowedMentions,
     },
+    tokio,
 };
 
 use crate::prayer::store::PrayerStore;

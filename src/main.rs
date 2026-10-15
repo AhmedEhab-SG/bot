@@ -4,7 +4,7 @@ use prayer::PrayerSubscription;
 
 use disaity::{Env, FreeGamesSubscription, StatusHandler, prelude::*, tokio};
 
-#[tokio::main]
+#[tokio::main(crate = "disaity::tokio")]
 async fn main() -> Result<(), Error> {
     Binaries::ensure().await?;
 

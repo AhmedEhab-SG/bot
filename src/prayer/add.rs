@@ -11,6 +11,7 @@ use disaity::{
 use super::store::{PrayerStore, PrayerStoreInfo};
 
 #[command(
+    crate = "disaity::poise",
     slash_command,
     prefix_command,
     broadcast_typing,
