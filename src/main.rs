@@ -1,8 +1,47 @@
 mod prayer;
 
+use disaity::{
+    Env, FreeGamesSubscription, StatusHandler, commands::checks::dm_with_auth, poise::command,
+    prelude::*, tokio,
+};
+
 use prayer::PrayerSubscription;
 
-use disaity::{Env, FreeGamesSubscription, StatusHandler, prelude::*, tokio};
+#[command(
+    crate = "disaity::poise",
+    slash_command,
+    prefix_command,
+    rename = "hello_world",
+    aliases("hello"),
+    category = "fun",
+    guild_only,
+    broadcast_typing,
+    required_bot_permissions = "SEND_MESSAGES | VIEW_CHANNEL | CONNECT",
+    check = "dm_with_auth"
+)]
+pub async fn hello_world(ctx: Context<'_>) -> Result<(), Error> {
+    // let _typing = ctx.defer_or_broadcast().await.ok().flatten();
+
+    // use can use call to take any actions
+    // let call = ctx.utils().get_or_join_voice().await?;
+
+    // let mut call_lock = call.lock().await;
+
+    ctx.say(
+        ctx.data()
+            .config
+            .persona
+            .interactions
+            .events
+            .guild
+            .on_welcome
+            .get_random_res()
+            .unwrap_or("Hello Word"),
+    )
+    .await?;
+
+    Ok(())
+}
 
 #[tokio::main(crate = "disaity::tokio")]
 async fn main() -> Result<(), Error> {
