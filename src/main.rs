@@ -1,5 +1,7 @@
 mod prayer;
 
+use std::path::Path;
+
 use disaity::{
     Env, FreeGamesSubscription, StatusHandler, commands::checks::dm_with_auth, poise::command,
     prelude::*, tokio,
@@ -47,10 +49,17 @@ pub async fn hello_world(ctx: Context<'_>) -> Result<(), Error> {
 async fn main() -> Result<(), Error> {
     Binaries::ensure().await?;
 
+    let info_path = Path::new("config/info.toml");
+
     let data = DataBuilder::new()
         .with_config(
             ConfigBuilder::new()
                 .with_persona(Persona::new(Preset::Emilia))
+                .with_info(
+                    Info::new()
+                        .from_file_over(info_path)
+                        .expect("failed to load config/info.toml"),
+                )
                 .build(),
         )
         .build()
@@ -70,7 +79,12 @@ async fn main() -> Result<(), Error> {
         .with_config(
             ConfigBuilder::new()
                 .with_env(Env::new().with_client_token("CLIENT_TOKEN_ALT"))
-                .with_info(Info::new().with_prefix("~"))
+                .with_info(
+                    Info::new()
+                        .with_prefix("~")
+                        .from_file_over(info_path)
+                        .expect("failed to load config/info.toml"),
+                )
                 .with_persona(Persona::new(Preset::Rem))
                 .build(),
         )
