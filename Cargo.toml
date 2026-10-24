@@ -7,6 +7,3 @@ publish = false
 [dependencies]
 chrono = "0.4.45"
 disaity = { version = "0.1", path = "../disaity/crates/disaity" }
-
-[patch.crates-io]
-poise = { git = "https://github.com/AhmedEhab-SG/poise", branch = "command-crate-path" }
