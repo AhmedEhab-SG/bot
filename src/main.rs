@@ -13,8 +13,8 @@ use prayer::PrayerSubscription;
     crate = "disaity::poise",
     slash_command,
     prefix_command,
-    rename = "hello_world",
-    aliases("hello"),
+    rename = "Ping",
+    aliases("pg"),
     category = "fun",
     guild_only,
     broadcast_typing,
@@ -29,18 +29,7 @@ pub async fn hello_world(ctx: Context<'_>) -> Result<(), Error> {
 
     // let mut call_lock = call.lock().await;
 
-    ctx.say(
-        ctx.data()
-            .config
-            .persona
-            .interactions
-            .events
-            .guild
-            .on_welcome
-            .get_random_res()
-            .unwrap_or("Hello Word"),
-    )
-    .await?;
+    say!(ctx, "Pong");
 
     Ok(())
 }
