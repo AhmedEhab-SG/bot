@@ -57,8 +57,8 @@ async fn main() -> Result<(), Error> {
     let client = Client::new()
         .with_tracing()
         .with_feature(Commands::music())
-        .with_feature(Commands::other())
         .with_feature(Commands::chat())
+        .with_feature(Commands::other())
         .with_handler(StatusHandler)
         .with_subscription(PrayerSubscription)
         .with_subscription(FreeGamesSubscription)
@@ -82,9 +82,9 @@ async fn main() -> Result<(), Error> {
 
     let client_alt = Client::new()
         .with_tracing()
-        .with_feature(Commands::music())
-        .with_feature(Commands::other())
+        .with_feature(Commands::manage())
         .with_feature(Commands::chat())
+        .with_feature(Commands::other())
         .with_handler(StatusHandler)
         .with_data(data_alt);
 
