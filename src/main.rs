@@ -3,8 +3,7 @@ mod prayer;
 use std::path::Path;
 
 use disaity::{
-    Env, FreeGamesSubscription, StatusHandler, commands::checks::dm_with_auth, poise::command,
-    prelude::*, tokio,
+    Env, FreeGamesSubscription, StatusHandler, commands::Check, poise::command, prelude::*, tokio,
 };
 
 use prayer::PrayerSubscription;
@@ -19,10 +18,10 @@ use prayer::PrayerSubscription;
     guild_only,
     broadcast_typing,
     required_bot_permissions = "SEND_MESSAGES | VIEW_CHANNEL | CONNECT",
-    check = "dm_with_auth"
+    check = "Check::dm_with_auth"
 )]
-pub async fn hello_world(ctx: Context<'_>) -> Result<(), Error> {
-    // let _typing = ctx.defer_or_broadcast().await.ok().flatten();
+pub async fn ping(ctx: Context<'_>) -> Result<(), Error> {
+    // let typing = ctx.defer_or_broadcast().await.ok().flatten();
 
     // use can use call to take any actions
     // let call = ctx.utils().get_or_join_voice().await?;
@@ -30,6 +29,8 @@ pub async fn hello_world(ctx: Context<'_>) -> Result<(), Error> {
     // let mut call_lock = call.lock().await;
 
     say!(ctx, "Pong");
+
+    // drop(typing);
 
     Ok(())
 }
