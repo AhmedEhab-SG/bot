@@ -1,12 +1,18 @@
 mod prayer;
 
-use std::path::Path;
+use std::{
+    path::Path,
+    sync::atomic::{AtomicU64, Ordering},
+};
 
 use disaity::{
-    Env, FreeGamesSubscription, StatusHandler, commands::Check, poise::command, prelude::*, tokio,
+    Env, FreeGamesSubscription, StatusHandler, WelcomeHandler, commands::Check, poise::command,
+    prelude::*, tokio,
 };
 
 use prayer::PrayerSubscription;
+
+static PINGS: AtomicU64 = AtomicU64::new(0);
 
 #[command(
     crate = "disaity::poise",
@@ -21,16 +27,16 @@ use prayer::PrayerSubscription;
     check = "Check::dm_with_auth"
 )]
 pub async fn ping(ctx: Context<'_>) -> Result<(), Error> {
-    // let typing = ctx.defer_or_broadcast().await.ok().flatten();
+    let typing = ctx.defer_or_broadcast().await.ok().flatten();
 
     // use can use call to take any actions
     // let call = ctx.utils().get_or_join_voice().await?;
 
-    // let mut call_lock = call.lock().await;
+    let count = PINGS.fetch_add(1, Ordering::Relaxed) + 1;
 
-    say!(ctx, "Pong");
+    say!(ctx, format!("Pong #{count}"));
 
-    // drop(typing);
+    drop(typing);
 
     Ok(())
 }
@@ -60,6 +66,8 @@ async fn main() -> Result<(), Error> {
         .with_feature(Commands::music())
         .with_feature(Commands::chat())
         .with_feature(Commands::other())
+        .with_raw_commands([ping()])
+        .with_handler(WelcomeHandler)
         .with_handler(StatusHandler)
         .with_subscription(PrayerSubscription)
         .with_subscription(FreeGamesSubscription)
