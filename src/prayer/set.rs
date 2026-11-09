@@ -10,15 +10,16 @@ use disaity::{
 
 use super::store::{PrayerStore, PrayerStoreInfo};
 
+/// Posts prayer times for a city in a channel.
 #[command(
     crate = "disaity::poise",
     slash_command,
     prefix_command,
-    broadcast_typing,
     guild_only,
+    required_permissions = "MANAGE_GUILD",
     required_bot_permissions = "SEND_MESSAGES | VIEW_CHANNEL | EMBED_LINKS | ADD_REACTIONS"
 )]
-pub async fn prayer(
+pub async fn set(
     ctx: Context<'_>,
     #[description = "The city name (e.g., Cairo, Riyadh, New York)"] city: String,
     #[description = "The country name (e.g., Egypt, Saudi Arabia, USA)"] country: String,
@@ -27,6 +28,8 @@ pub async fn prayer(
     #[description = "Add role id that u want to ping! (Optional)"] role_id: Option<RoleId>,
 ) -> Result<(), Error> {
     let ctx_utils = ctx.utils();
+
+    let typing = ctx.defer_or_broadcast().await.ok().flatten();
 
     let guild = ctx
         .guild()
@@ -52,7 +55,7 @@ pub async fn prayer(
         None
     };
 
-    if channel.kind != ChannelType::Text {
+    if channel.kind != ChannelType::Text && channel.kind != ChannelType::News {
         return Err("you can subscribe only on a text channel".into());
     }
 
@@ -87,6 +90,8 @@ pub async fn prayer(
             ),
         )
         .await?;
+
+    drop(typing);
 
     say!(
         ctx,

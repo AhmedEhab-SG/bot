@@ -6,8 +6,8 @@ use std::{
 };
 
 use disaity::{
-    Env, FreeGamesSubscription, StatusHandler, WelcomeHandler, commands::Check, poise::command,
-    prelude::*, tokio,
+    AiAccess, Env, FreeGamesSubscription, StatusHandler, WelcomeHandler, commands::Check,
+    core::CommandMeta, poise::command, prelude::*, tokio,
 };
 
 use prayer::PrayerSubscription;
@@ -24,7 +24,8 @@ static PINGS: AtomicU64 = AtomicU64::new(0);
     guild_only,
     broadcast_typing,
     required_bot_permissions = "SEND_MESSAGES | VIEW_CHANNEL | CONNECT",
-    check = "Check::dm_with_auth"
+    check = "Check::dm_with_auth",
+    custom_data = "CommandMeta::new().ai(AiAccess::General)"
 )]
 pub async fn ping(ctx: Context<'_>) -> Result<(), Error> {
     let typing = ctx.defer_or_broadcast().await.ok().flatten();

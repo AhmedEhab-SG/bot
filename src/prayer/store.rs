@@ -66,16 +66,16 @@ impl PrayerStore {
         Ok(rows.iter().map(Self::from_row).collect())
     }
 
-    // pub async fn get(&self, guild_id: GuildId) -> Result<Option<PrayerStoreInfo>, Error> {
-    //     let row = sqlx::query(
-    //         "SELECT channel_id, role_id, country, city FROM prayer_subscriptions WHERE guild_id = ?",
-    //     )
-    //     .bind(guild_id.to_string())
-    //     .fetch_optional(&self.pool)
-    //     .await?;
-    //
-    //     Ok(row.as_ref().map(Self::from_row))
-    // }
+    pub async fn get(&self, guild_id: GuildId) -> Result<Option<PrayerStoreInfo>, Error> {
+        let row = sqlx::query(
+            "SELECT channel_id, role_id, country, city FROM prayer_subscriptions WHERE guild_id = ?",
+        )
+        .bind(guild_id.get().to_string())
+        .fetch_optional(&self.pool)
+        .await?;
+
+        Ok(row.as_ref().map(Self::from_row))
+    }
 
     pub async fn create(&self, guild_id: GuildId, info: PrayerStoreInfo) -> Result<(), Error> {
         sqlx::query(
