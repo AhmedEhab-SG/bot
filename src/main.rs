@@ -1,51 +1,13 @@
 mod prayer;
 
-use std::{
-    path::Path,
-    sync::atomic::{AtomicU64, Ordering},
-};
+use std::path::Path;
 
-use disaity::{
-    AiAccess, Env, FreeGamesSubscription, StatusHandler, WelcomeHandler, commands::Check,
-    core::CommandMeta, poise::command, prelude::*, tokio,
-};
+use disaity::{Env, FreeGamesSubscription, StatusHandler, WelcomeHandler, prelude::*, tokio};
 
 use prayer::PrayerSubscription;
 
-static PINGS: AtomicU64 = AtomicU64::new(0);
-
-#[command(
-    crate = "disaity::poise",
-    slash_command,
-    prefix_command,
-    rename = "ping",
-    aliases("pg"),
-    category = "fun",
-    guild_only,
-    broadcast_typing,
-    required_bot_permissions = "SEND_MESSAGES | VIEW_CHANNEL | CONNECT",
-    check = "Check::dm_with_auth",
-    custom_data = "CommandMeta::new().ai(AiAccess::General)"
-)]
-pub async fn ping(ctx: Context<'_>) -> Result<(), Error> {
-    let typing = ctx.defer_or_broadcast().await.ok().flatten();
-
-    // use can use call to take any actions
-    // let call = ctx.utils().get_or_join_voice().await?;
-
-    let count = PINGS.fetch_add(1, Ordering::Relaxed) + 1;
-
-    say!(ctx, format!("Pong #{count}"));
-
-    drop(typing);
-
-    Ok(())
-}
-
 #[tokio::main(crate = "disaity::tokio")]
 async fn main() -> Result<(), Error> {
-    Binaries::ensure().await?;
-
     let info_path = Path::new("config/info.toml");
 
     let data = DataBuilder::new()
@@ -67,7 +29,6 @@ async fn main() -> Result<(), Error> {
         .with_feature(Commands::music())
         .with_feature(Commands::chat())
         .with_feature(Commands::other())
-        .with_raw_commands([ping()])
         .with_handler(WelcomeHandler)
         .with_handler(StatusHandler)
         .with_subscription(PrayerSubscription)
