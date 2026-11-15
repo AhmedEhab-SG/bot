@@ -26,13 +26,17 @@ async fn main() -> Result<(), Error> {
 
     let client = Client::new()
         .with_tracing()
-        .with_feature(Commands::music())
-        .with_feature(Commands::chat())
-        .with_feature(Commands::other())
-        .with_handler(WelcomeHandler)
-        .with_handler(StatusHandler)
-        .with_subscription(PrayerSubscription)
-        .with_subscription(FreeGamesSubscription)
+        .with_commands(Commands::new().with_categories([
+            Category::Music,
+            Category::Chat,
+            Category::Other,
+        ]))
+        .with_handlers(Handlers::new().with(StatusHandler).with(WelcomeHandler))
+        .with_subscriptions(
+            Subscriptions::new()
+                .with(PrayerSubscription)
+                .with(FreeGamesSubscription),
+        )
         .with_data(data);
 
     let data_alt = DataBuilder::new()
@@ -53,9 +57,11 @@ async fn main() -> Result<(), Error> {
 
     let client_alt = Client::new()
         .with_tracing()
-        .with_feature(Commands::manage())
-        .with_feature(Commands::chat())
-        .with_feature(Commands::other())
+        .with_commands(Commands::new().with_categories([
+            Category::Manage,
+            Category::Chat,
+            Category::Other,
+        ]))
         .with_handler(StatusHandler)
         .with_data(data_alt);
 
