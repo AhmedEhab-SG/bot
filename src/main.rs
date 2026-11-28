@@ -16,6 +16,7 @@ async fn main() -> Result<(), Error> {
                 .with_persona(Persona::new(Preset::Emilia))
                 .with_info(
                     Info::new()
+                        .with_prefix("-")
                         .from_file_over(info_path)
                         .expect("failed to load config/info.toml"),
                 )
