@@ -1,9 +1,13 @@
 [package]
 name = "bot"
+description = "A multi persona bots build on disaity."
+readme = "./README.md"
+keywords = ["discord", "bot", "framework", "disaity", "serenity", "poise"]
+authors = ["Ahmed Ehab <ahmed@ahmedehab-sg.com>"]
 version = "0.1.0"
 edition = "2024"
 publish = false
 
 [dependencies]
 chrono = "0.4.45"
-disaity = { version = "0.1", path = "../disaity/crates/disaity" }
+disaity = { version = "0.1", path = "../disaity" }

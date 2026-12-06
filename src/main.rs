@@ -13,7 +13,7 @@ async fn main() -> Result<(), Error> {
     let data = DataBuilder::new()
         .with_config(
             ConfigBuilder::new()
-                .with_persona(Persona::new(Preset::Emilia))
+                .with_persona(Persona::new(Preset::Beatrice))
                 .with_info(
                     Info::new()
                         .with_prefix("-")

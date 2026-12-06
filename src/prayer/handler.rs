@@ -3,7 +3,7 @@ use std::{collections::HashMap, time::Duration};
 use chrono::{Local, Timelike};
 
 use disaity::{
-    Error, Handler, HandlerCx,
+    Error, Handler, HandlerCtx,
     reqwest::Client,
     serde::Deserialize,
     serenity::{
@@ -20,14 +20,14 @@ pub struct PrayerHandler;
 
 #[async_trait]
 impl Handler for PrayerHandler {
-    async fn setup(&self, cx: &HandlerCx<'_>) -> Result<(), Error> {
+    async fn setup(&self, ctx: &HandlerCtx<'_>) -> Result<(), Error> {
         // Same Arc the `prayer` command mutates → runtime subs reach the loop.
-        let Some(db) = cx.data.db.as_ref() else {
+        let Some(db) = ctx.data.db.as_ref() else {
             return Ok(());
         };
         let prayer = PrayerStore::new(db.pool.clone());
         prayer.init().await?;
-        start_prayer_loop(cx.serenity.clone(), prayer, cx.data.http.clone());
+        start_prayer_loop(ctx.serenity.clone(), prayer, ctx.data.http.clone());
         Ok(())
     }
 }
