@@ -6,10 +6,9 @@ A bot with default features, built on the
 ## Setup
 
 ```bash
-cp .env.example .env    # then fill in CLIENT_TOKEN and CLIENT_TOKEN_ALT
+cp .env.example .env    # then fill in CLIENT_TOKEN
 cargo run --release
 ```
 
 For more in depth information check the framework's
-[multi_persona](https://github.com/AhmedEhab-SG/disaity/blob/main/examples/multi_persona.rs)
-example.
+[examples](https://github.com/AhmedEhab-SG/disaity/tree/main/examples).
